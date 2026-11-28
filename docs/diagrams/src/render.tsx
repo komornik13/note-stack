@@ -10,12 +10,16 @@ const SCALE = 2;
 
 for (const d of [flow]) {
   const svg = renderToStaticMarkup(React.createElement(d.el));
-  const resvg = new Resvg(svg, {
+  const img = new Resvg(svg, {
     fitTo: { mode: "width", value: d.w * SCALE },
     font: { loadSystemFonts: true },
     background: "transparent",
-  });
-  const png = resvg.render().asPng();
+  }).render();
+  // A rotated (portrait) PNG once got committed; refuse to write anything but the expected size.
+  if (img.width !== d.w * SCALE || img.height !== d.h * SCALE) {
+    throw new Error(`${d.name}: rendered ${img.width}x${img.height}, expected ${d.w * SCALE}x${d.h * SCALE}`);
+  }
+  const png = img.asPng();
   writeFileSync(new URL(`${d.name}.png`, OUT), png);
-  console.log(`wrote docs/${d.name}.png  (${d.w}x${d.h} @${SCALE}x, ${(png.length / 1024).toFixed(1)} KiB)`);
+  console.log(`wrote docs/${d.name}.png  (${img.width}x${img.height}, ${(png.length / 1024).toFixed(1)} KiB)`);
 }
