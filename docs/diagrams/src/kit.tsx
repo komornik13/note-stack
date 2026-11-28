@@ -11,6 +11,8 @@ export const C = {
   rule: "#e3e3e3",
   fill: "#ffffff",
   fill2: "#f6f7f8", // grouping container
+  chip: "#e9edf1", // connector label background (darker than the canvas)
+  chipLine: "#c7cdd4",
 };
 
 export const FONT = "'Helvetica Neue', Helvetica, Arial, 'Segoe UI', sans-serif";
@@ -73,14 +75,14 @@ export function Curve(props: { x1: number; x2: number; y: number; dip: number; l
   );
 }
 
-/** Plain label: text on a white mask so the connector doesn't show through. */
+/** A label chip sitting on a connector: light-gray fill + thin border so it reads on the canvas. */
 export function Label(props: { x: number; y: number; text: string }) {
   const { x, y, text } = props;
-  const w = text.length * 7.1 + 10;
+  const w = text.length * 7.1 + 18;
   return (
     <g>
-      <rect x={x - w / 2} y={y - 11} width={w} height="22" fill={C.bg} />
-      <text x={x} y={y + 4} fontSize="12.5" textAnchor="middle" fill={C.sub} fontFamily={MONO}>{text}</text>
+      <rect x={x - w / 2} y={y - 12} width={w} height="24" rx="5" fill={C.chip} stroke={C.chipLine} />
+      <text x={x} y={y + 4.5} fontSize="12.5" textAnchor="middle" fill={C.ink} fontFamily={MONO}>{text}</text>
     </g>
   );
 }
