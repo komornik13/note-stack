@@ -2,18 +2,15 @@
   "name": "notestack-diagrams",
   "private": true,
   "type": "module",
-  "description": "TypeScript/React generator for the notestack README diagrams (SVG components rendered to PNG).",
+  "description": "Graphviz (DOT) README diagrams rendered to PNG via @viz-js/viz + @resvg/resvg-js.",
   "scripts": {
-    "gen": "tsx src/render.tsx"
+    "gen": "tsx src/render.ts"
   },
   "dependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "@viz-js/viz": "^3.31.0"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
     "tsx": "^4.19.2",
     "typescript": "^5.6.0"
   }

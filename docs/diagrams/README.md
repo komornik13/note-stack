@@ -1,15 +1,15 @@
 # Diagram generator
 
-The README diagrams are TypeScript + React components (SVG) rendered to PNG with
-[`@resvg/resvg-js`](https://github.com/yisibl/resvg-js) — no browser needed.
+The README diagrams are written as [Graphviz](https://graphviz.org) DOT and rendered to PNG —
+layout by Graphviz ([`@viz-js/viz`](https://github.com/mdaines/viz-js), a WASM build, no system
+binary), rasterized by [`@resvg/resvg-js`](https://github.com/yisibl/resvg-js). No browser.
 
 ```
 npm install
-npm run gen        # writes ../how-it-works.png
+npm run gen        # writes ../*.png
 ```
 
-- `src/kit.tsx` — palette and SVG primitives (panel, node, arrows, labels).
-- `src/flow.tsx` — the diagrams.
-- `src/render.tsx` — renders each component to `docs/<name>.png` at 2x.
+- `src/diagrams.ts` — the diagrams as DOT, with small helpers for titled boxes and chip edge labels.
+- `src/render.tsx` — runs Graphviz, then resvg, writing `docs/<name>.png` at 2x.
 
-Edit a component and re-run `npm run gen`; commit the regenerated PNGs.
+Edit a DOT string in `diagrams.ts` and re-run `npm run gen`; commit the regenerated PNGs.
