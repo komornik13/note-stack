@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "notestack": {
+      "command": "${user_config.python}",
+      "args": ["-m", "notestack.server"],
+      "env": {
+        "PYTHONPATH": "${CLAUDE_PLUGIN_ROOT}"
+      }
+    }
+  }
+}

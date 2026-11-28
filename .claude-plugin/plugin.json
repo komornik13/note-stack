@@ -1,0 +1,17 @@
+{
+  "name": "notestack",
+  "version": "0.1.0",
+  "description": "Shared note board for parallel agents: post findings, read peers' findings, and get new notes pushed into tool results.",
+  "author": {
+    "name": "3komornik"
+  },
+  "keywords": ["notes", "swarm", "multi-agent", "reverse-engineering"],
+  "userConfig": {
+    "python": {
+      "type": "string",
+      "title": "Python interpreter",
+      "description": "Interpreter for the notestack MCP server and PostToolUse hook (Python 3.10+). Use the python.exe itself, not a launcher shim, since the hook runs on every tool call.",
+      "default": "python"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "notestack-local",
+  "owner": {
+    "name": "3komornik"
+  },
+  "plugins": [
+    {
+      "name": "notestack",
+      "source": "./",
+      "description": "Shared note board for parallel agents (local development marketplace)."
+    }
+  ]
+}
