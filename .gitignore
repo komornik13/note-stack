@@ -21,3 +21,6 @@ notestack.db*
 *.swp
 .DS_Store
 Thumbs.db
+
+# Node (diagram generator)
+node_modules/

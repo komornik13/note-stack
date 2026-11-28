@@ -9,13 +9,15 @@ It also works for general research.
 
 The store is a single SQLite file (WAL mode). Python standard library only, 3.10+.
 
+![how notestack works](docs/how-it-works.png)
+
 ## Install
 
 Local marketplace:
 
 ```
-git clone https://github.com/3komornik/notestack.git
-claude plugin marketplace add ./notestack          # path to the cloned repo
+git clone https://github.com/komornik13/note-stack.git
+claude plugin marketplace add ./note-stack          # path to the cloned repo
 claude plugin install notestack@notestack-local
 ```
 
