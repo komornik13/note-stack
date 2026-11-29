@@ -105,7 +105,7 @@ export function cardMetrics(o: { eyebrow?: boolean; sub?: boolean }) {
 }
 
 export function Card(props: {
-  x: number; y: number; w: number; h: number; title?: string; sub?: string; eyebrow?: string;
+  x: number; y: number; w: number; h: number; title?: string; sub?: React.ReactNode; eyebrow?: string;
   accent?: boolean; divider?: boolean; children?: React.ReactNode;
 }) {
   const { x, y, w, h, title, sub, eyebrow, accent, divider = true, children } = props;
